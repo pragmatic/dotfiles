@@ -3,7 +3,6 @@ adopt = true
 
 [bootstrap.packages]
 # Cloud, Containers & Secrets
-"brew-cask:docker-desktop" = "latest"
 "brew-cask:session-manager-plugin" = "latest"
 "brew:skopeo" = "latest"
 
@@ -62,7 +61,6 @@ adopt = true
 "brew-cask:microsoft-teams" = "latest"
 "brew-cask:prismlauncher" = "latest"
 "brew-cask:stats" = "latest"
-"brew-cask:steam" = "latest"
 "brew-cask:vlc" = "latest"
 "brew-cask:winbox" = "latest"
 "brew-cask:yubico-authenticator" = "latest"
