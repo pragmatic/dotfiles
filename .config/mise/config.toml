@@ -70,7 +70,7 @@ fi
 e1s = "latest"
 fnox = "latest"
 granted = "latest"
-opentofu = "1.13.9"
+opentofu = "1.13.10"
 sops = "latest"
 terraform-docs = "latest"
 tflint = "latest"
