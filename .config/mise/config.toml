@@ -97,6 +97,7 @@ usage = "latest"
 "github:k1LoW/mo" = "latest"
 "pipx:mkdocs" = "latest"
 claude-code = "latest"
+"npm:ccstatusline" = "latest"
 
 # Shell, Prompt, Navigation & Text Processing
 fzf = "latest"
