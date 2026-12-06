@@ -4,6 +4,7 @@
 [dotfiles]                             # dotfiles: symlink/copy/template
  # "~/.config/nvim" = {}
 "~/.bash_profile" = {}
+"~/.bashrc" = {}
 "~/.config/lazygit/config.yml" = {}
 "~/.config/mise/config.linux.toml" = {}
 "~/.config/mise/config.macos-arm64.toml" = {}
