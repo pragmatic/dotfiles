@@ -108,66 +108,6 @@ genpasswd() {
     LC_CTYPE=C tr -dc "${!CHAR_SET}" < /dev/urandom | head -c ${l} | xargs
 }
 
-# Function to set AWS environment variables for account switching
-ar() {
-    # Unset all existing AWS-related environment variables to prevent conflicts
-    unset GEO_ENV
-    unset ROLE_SESSION_START
-    unset AWS_ACCESS_KEY_ID
-    unset AWS_ACCOUNT_ID
-    unset AWS_ACCOUNT_NAME
-    unset AWS_ACCOUNT_ROLE
-    unset AWS_DEFAULT_REGION
-    unset AWS_PROFILE_ASSUME_ROLE
-    unset AWS_REGION
-    unset AWS_SECRET_ACCESS_KEY
-    unset AWS_SECURITY_TOKEN
-    unset AWS_SESSION_ACCESS_KEY_ID
-    unset AWS_SESSION_SECRET_ACCESS_KEY
-    unset AWS_SESSION_SECURITY_TOKEN
-    unset AWS_SESSION_SESSION_TOKEN
-    unset AWS_SESSION_START
-    unset AWS_SESSION_TOKEN
-
-    # Parse input arguments (account, role, totp)
-    local account=$1; shift;
-    local role=$1; shift;
-    local totp=$1; shift;
-
-    # If no account provided, exit function
-    [[ -z $account ]] && return;
-
-    # Set default values for AWS profile and MFA serial if not already set
-    AWS_PROFILE_ASSUME_ROLE="${AWS_PROFILE:-default}"
-    mfa_slot="${AR_AWS_MFA_SLOT:-AWS}"
-    role="${role:-${AR_AWS_ROLE:-default}}"
-    # Get TOTP token from YubiKey if not provided
-    totp="${totp:-$(ykman oath accounts code --single ${mfa_slot})}"
-
-    # Set session start time
-    export ROLE_SESSION_START="$(date +%s)"
-    # Execute assume-role command and set environment variables from its output
-    eval $(AWS_PROFILE_ASSUME_ROLE="${AWS_PROFILE_ASSUME_ROLE}" assume-role ${account} ${role} ${totp})
-}
-
-# Completion function for ar command (AWS account switcher)
-_ar_completions() {
-    # Only provide completions if we're not in the first position
-    (( COMP_CWORD > 1 )) && return
-    COMPREPLY=()
-
-    # Read AWS account names from JSON file and populate completions
-    while IFS='' read -r line; do
-       COMPREPLY+=("$line")
-    done < <(jq -r 'keys[]' ~/.aws/accounts)
-
-    # Generate completions based on current word being completed
-    COMPREPLY=($(compgen -W "${COMPREPLY[*]}" -- ${COMP_WORDS[COMP_CWORD]}))
-}
-
-# Register completion function for ar command
-complete -F _ar_completions assume-role ar
-
 _awsume() {
     local cur prev opts
     COMPREPLY=()
@@ -177,7 +117,7 @@ _awsume() {
     COMPREPLY=( $(compgen -W "${opts}" -- ${cur}) )
     return 0
 }
-complete -F _awsume awsume ar
+complete -F _awsume awsume ap
 
 
 eval "$(mise activate bash)"
@@ -226,7 +166,7 @@ fi
 
 #AWSume alias to source the AWSume script
 alias awsume="source awsume"
-alias ar="source awsume"
+alias ap="source awsume"  # ap = AWS profile; not "ar", which would shadow /usr/bin/ar
 
 # Initialize zoxide for smarter directory navigation
 eval "$(zoxide init bash)"
