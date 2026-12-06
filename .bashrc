@@ -168,6 +168,16 @@ fi
 alias awsume="source awsume"
 alias ap="source awsume"  # ap = AWS profile; not "ar", which would shadow /usr/bin/ar
 
+# Granted: assume must be sourced so it can export credentials into this shell
+alias assume="source assume"
+# Alias is set up here, so stop Granted offering to add one to the shell profile
+export GRANTED_ALIAS_CONFIGURED="true"
+# Granted has no bash completion; complete profile names from the AWS config files
+_aws_profiles() {
+  COMPREPLY=($(compgen -W "$(sed -nE 's/^\[(profile )?([^] ]+)\]$/\2/p' ~/.aws/config ~/.aws/credentials 2>/dev/null | sort -u)" -- "${COMP_WORDS[COMP_CWORD]}"))
+}
+complete -F _aws_profiles assume
+
 # Initialize zoxide for smarter directory navigation
 eval "$(zoxide init bash)"
 
