@@ -65,6 +65,13 @@ adopt = true
 "brew-cask:winbox" = "latest"
 "brew-cask:yubico-authenticator" = "latest"
 
+[dotfiles]
+# Expose only Docker's own commands. ~/.docker/bin stays off PATH because it also
+# holds Docker's kubectl, which would shadow the mise-pinned version.
+"~/.local/bin/docker" = { source = "~/.docker/bin/docker" }
+"~/.local/bin/docker-credential-desktop" = { source = "~/.docker/bin/docker-credential-desktop" }
+"~/.local/bin/docker-credential-osxkeychain" = { source = "~/.docker/bin/docker-credential-osxkeychain" }
+
 [env]
 _.path = [
     "$HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin", # Add coreutils to PATH (GNU versions)
@@ -72,7 +79,6 @@ _.path = [
     "${HOMEBREW_PREFIX}/opt/findutils/libexec/gnubin", # Add findutils to PATH (GNU versions)
     "$HOME/go/bin", # Add Go binary directory to PATH
     "${HOMEBREW_PREFIX}/opt/curl/bin", # Add curl from Homebrew to PATH (more recent version)
-    "/Applications/Docker.app/Contents/Resources/bin", # Add Docker CLI to PATH (macOS)
     "${HOMEBREW_PREFIX}/opt/openssl@1.1/bin", # Add OpenSSL 1.1 to PATH (required by some tools)
     "${HOMEBREW_PREFIX}/opt/make/libexec/gnubin", # Add GNU make to PATH
 
