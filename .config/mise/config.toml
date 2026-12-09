@@ -89,6 +89,7 @@ lazygit = "latest"
 pre-commit = "latest"
 
 # Security, Linting & Release Engineering
+"pipx:parliament" = { version = "1.6.4", uvx_args = "--with setuptools<81" }
 betterleaks = "latest"
 goreleaser = "latest"
 shellcheck = "latest"
