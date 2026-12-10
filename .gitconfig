@@ -42,3 +42,7 @@
 	sort = -committerdate
 [tag]
 	sort = version:refname
+# Machine-specific settings (e.g. per-directory identities) that stay out of
+# this repo; git skips the include if the file doesn't exist. Last, so it wins.
+[include]
+	path = ~/.gitconfig.local
