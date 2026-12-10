@@ -20,7 +20,8 @@ if [[ "${OSTYPE}" != "linux-gnu" ]]; then
 
 fi
 
-eval "$(hstr --show-bash-configuration)"
+# hstr needs a terminal; without one it prints an error that eval would run as a command
+[[ -t 0 ]] && eval "$(hstr --show-bash-configuration)"
 # Set history format to include timestamps (YYYY-MM-DD HH:MM:SS)
 HISTTIMEFORMAT="%F %T "
 # Configure history control to ignore space-prefixed commands
