@@ -231,7 +231,14 @@ autocmd StdinReadPre * let s:std_in=1
 autocmd VimEnter * if argc() == 1 && isdirectory(argv()[0]) && !exists('s:std_in') |
     \ execute 'NERDTree' argv()[0] | wincmd p | enew | execute 'cd '.argv()[0] | endif
 
-Plug 'ycm-core/YouCompleteMe', { 'do': '${HOMEBREW_PREFIX:-/usr}/bin/python3 ./install.py' }
+" ycmd runs on the Python that built its core. On macOS, use the versioned
+" python@3.14 formula (declared in config.macos.toml): a core built with
+" Homebrew's default python3 breaks when Homebrew moves it to a new minor
+" version, and mise's Python can't load the core at all, because its
+" interpreter is statically linked and the core links libpython.
+Plug 'ycm-core/YouCompleteMe', { 'do': (has('mac')
+    \ ? '${HOMEBREW_PREFIX:-/opt/homebrew}/opt/python@3.14/bin/python3.14'
+    \ : '/usr/bin/python3') . ' ./install.py' }
 
 Plug 'christoomey/vim-tmux-navigator'
 
