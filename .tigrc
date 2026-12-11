@@ -77,7 +77,7 @@ color overflow                  196     default
 color title-blur                74      235     bold
 color title-focus               74      232     bold reverse
 color cursor                    232     113     bold
-color cursor-blur               232     71
+color cursor-blur               235     113     bold reverse
 color status                    82      default
 
 # tree view
