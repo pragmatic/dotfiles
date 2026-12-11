@@ -24,8 +24,8 @@ adopt = true
 "brew:hstr" = "latest"
 "brew:par" = "latest"
 "brew:the_silver_searcher" = "latest"
+"brew:tmux" = "latest"
 "brew:tmux-xpanes" = "latest"
-"brew:tpm" = "latest"
 "brew:ugrep" = "latest"
 
 # Core System & GNU Utilities

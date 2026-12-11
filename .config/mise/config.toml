@@ -1,5 +1,6 @@
 [bootstrap.repos]                      # git repos cloned before dotfiles
 "~/Code/pragmatic/dotfiles" = { url = "git@github.com:pragmatic/dotfiles.git", ref = "main" }
+"~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm.git", ref = "master" }
 
 [dotfiles]                             # dotfiles: symlink/copy/template
  # "~/.config/nvim" = {}
@@ -42,8 +43,11 @@ grep = "grep --color=auto"          # Enable color output for grep command
 ls = "ls --color=auto"              # Enable color output for ls command
 
 [tasks.bootstrap]                      # Run with mise run bootstrap
-description = "Install or update Vim plugins headlessly"
-run = "vim --noplugin -u ~/.vimrc +PlugInstall +qall"
+description = "Install Vim and tmux plugins headlessly"
+run = [
+    "vim --noplugin -u ~/.vimrc +PlugInstall +qall",
+    "~/.tmux/plugins/tpm/bin/install_plugins",
+]
 
 [tools]
 # Languages, Runtimes & Package Managers

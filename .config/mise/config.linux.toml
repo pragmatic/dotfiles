@@ -11,7 +11,6 @@
 
 # Shell, Multiplexer & Code Navigation
 "apt:tmux" = "latest"
-"apt:tmux-plugin-manager" = "latest"
 "apt:hstr" = "latest"
 "apt:silversearcher-ag" = "latest"
 "apt:universal-ctags" = "latest"
