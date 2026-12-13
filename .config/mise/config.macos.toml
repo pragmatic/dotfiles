@@ -23,13 +23,13 @@ adopt = true
 # Shell, Prompt & Text Processing
 "brew:bash" = "latest"
 "brew:bash-completion@2" = "latest"
-"brew:ctags" = "latest"
 "brew:hstr" = "latest"
 "brew:par" = "latest"
 "brew:the_silver_searcher" = "latest"
 "brew:tmux" = "latest"
 "brew:tmux-xpanes" = "latest"
 "brew:ugrep" = "latest"
+"brew:universal-ctags" = "latest"
 
 # Core System & GNU Utilities
 "brew:btop" = "latest"
