@@ -116,7 +116,13 @@ colorscheme inatick
 if has("gui_running")
     if has("macunix")
         " set guifont=Iosevka\ Fixed:h14
-        set guifont=IosevkaTerm\ Nerd\ Font:h14
+        " Match the iTerm2 profile: IosevkaTermNF 12pt, vertical spacing 1.0.
+        " iTerm2 sets the row height to the font's ascent + descent (15px at
+        " 12pt). MacVim uses NSLayoutManager's line height, which adds the
+        " font's line gap (18px), so take 3px back. Change this if the font
+        " size changes.
+        set guifont=IosevkaTermNF:h12
+        set linespace=-3
     else
         set guifont=JetBrains\ Mono:h12
     endif
