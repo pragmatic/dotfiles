@@ -51,6 +51,7 @@ run = [
 
 [tools]
 # Languages, Runtimes & Package Managers
+"go:golang.org/x/tools/gopls" = "latest"  # Go language server, for Neovim
 bun = "latest"
 go = "latest"
 node = "latest"
