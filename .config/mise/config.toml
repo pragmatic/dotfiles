@@ -3,7 +3,6 @@
 "~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm.git", ref = "master" }
 
 [dotfiles]                             # dotfiles: symlink/copy/template
- # "~/.config/nvim" = {}
 "~/.bash_profile" = {}
 "~/.bashrc" = {}
 "~/.config/lazygit/config.yml" = {}
@@ -13,6 +12,7 @@
 "~/.config/mise/config.macos.toml" = {}
 "~/.config/mise/config.toml" = {}
 "~/.config/mise/miserc.toml" = {}
+"~/.config/nvim" = {}
 "~/.gitattributes" = {}
 "~/.gitconfig" = {}
 "~/.gitignore" = {}
@@ -43,9 +43,10 @@ grep = "grep --color=auto"          # Enable color output for grep command
 ls = "ls --color=auto"              # Enable color output for ls command
 
 [tasks.bootstrap]                      # Run with mise run bootstrap
-description = "Install Vim and tmux plugins headlessly"
+description = "Install Vim, Neovim and tmux plugins headlessly"
 run = [
     "vim --noplugin -u ~/.vimrc +PlugInstall +qall",
+    "nvim --headless '+Lazy! restore' +qall",
     "~/.tmux/plugins/tpm/bin/install_plugins",
 ]
 
