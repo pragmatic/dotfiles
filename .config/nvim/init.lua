@@ -11,6 +11,9 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
+-- Show Vim's inatick colours over base46's.
+require("inatick").setup_nvchad()
+
 local lazy_config = require "configs.lazy"
 
 -- load plugins
