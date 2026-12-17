@@ -137,9 +137,12 @@ if has("gui_running")
         set guifont=IosevkaTermNF:h12
         set linespace=-3
     elseif has("win32")
-        " The same font as on macOS, by its family name. DirectWrite draws the
-        " Nerd Font icons and powerline symbols more cleanly than GDI.
-        set guifont=IosevkaTerm_Nerd_Font:h12
+        " IosevkaTerm Nerd Font Mono, by the short family name gVim sees
+        " (NFM). Mono keeps every icon one cell wide. Windows draws a point
+        " a third larger than macOS, so the size is below MacVim's 12.
+        " DirectWrite draws the Nerd Font icons and powerline symbols more
+        " cleanly than GDI.
+        set guifont=IosevkaTerm_NFM:h10.5
         set renderoptions=type:directx
     else
         set guifont=JetBrains\ Mono:h12
