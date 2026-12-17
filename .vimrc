@@ -136,6 +136,11 @@ if has("gui_running")
         " size changes.
         set guifont=IosevkaTermNF:h12
         set linespace=-3
+    elseif has("win32")
+        " The same font as on macOS, by its family name. DirectWrite draws the
+        " Nerd Font icons and powerline symbols more cleanly than GDI.
+        set guifont=IosevkaTerm_Nerd_Font:h12
+        set renderoptions=type:directx
     else
         set guifont=JetBrains\ Mono:h12
     endif
