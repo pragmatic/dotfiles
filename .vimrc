@@ -265,13 +265,13 @@ autocmd VimEnter * if argc() == 1 && isdirectory(argv()[0]) && !exists('s:std_in
 " Homebrew's default python3 breaks when Homebrew moves it to a new minor
 " version, and mise's Python can't load the core at all, because its
 " interpreter is statically linked and the core links libpython.
-" On Windows, the build needs Visual Studio Build Tools, and the Python on
-" PATH must match the version Vim was built against.
-Plug 'ycm-core/YouCompleteMe', { 'do': has('win32')
-    \ ? 'python install.py'
-    \ : (has('mac')
-    \   ? '${HOMEBREW_PREFIX:-/opt/homebrew}/opt/python@3.14/bin/python3.14'
-    \   : '/usr/bin/python3') . ' ./install.py' }
+" Skip it on Windows: gVim needs the exact Python version it was built
+" against, and the core needs Visual Studio Build Tools to compile.
+if !has('win32')
+    Plug 'ycm-core/YouCompleteMe', { 'do': (has('mac')
+        \ ? '${HOMEBREW_PREFIX:-/opt/homebrew}/opt/python@3.14/bin/python3.14'
+        \ : '/usr/bin/python3') . ' ./install.py' }
+endif
 
 Plug 'christoomey/vim-tmux-navigator'
 
