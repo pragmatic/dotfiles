@@ -92,7 +92,6 @@ _.path = [
 CLICOLOR = true # Enable color output in terminal
 EDITOR = "${HOMEBREW_PREFIX}/bin/vim" # Set vim as default editor (from Homebrew)
 HOMEBREW_NO_ANALYTICS = 1 # Disable Homebrew analytics (for privacy)
-HOMEBREW_NO_ASK = 1 # Disable asking for confirmation before downloading and upgrading
 HOMEBREW_NO_EMOJI = 1 # Disable Homebrew emojis (for better terminal compatibility)
 
 [shell_alias]
