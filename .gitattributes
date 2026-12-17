@@ -1,1 +1,6 @@
 secrets.yaml diff=sopsdiffer
+
+# Vim on Linux and WSL errors on CRLF line endings, so keep Vim files LF
+# even when Git for Windows converts line endings on checkout.
+.vimrc text eol=lf
+*.vim  text eol=lf

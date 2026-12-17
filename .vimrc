@@ -1,5 +1,12 @@
 " VIMRC
 
+" Windows Vim may not default to UTF-8, and this file contains non-ASCII
+" characters (see fillchars).
+if has('win32')
+    set encoding=utf-8
+endif
+scriptencoding utf-8
+
 " CONFIGURATION {{{
 
 " Searching
@@ -80,6 +87,9 @@ nnoremap <F3> :call ToggleGutter()<CR>
 " noremap > :norm .<CR>
 
 " osc52.vim {{{
+" Needs a Unix shell (base64, tr, /dev/tty). Native Windows Vim uses the
+" system clipboard instead.
+if has('unix')
 " Sends default register to terminal TTY using OSC 52 escape sequence
 function! Osc52Yank()
     let buffer=system('base64 | tr -d "\n"', @0)
@@ -100,6 +110,9 @@ augroup Yank
   autocmd!
   autocmd TextYankPost * if v:event.operator ==# 'y' | call Osc52Yank() | endif
 augroup END
+else
+    set clipboard=unnamed
+endif
 " }}}
 
 " Automatically source .vimrc on save
@@ -133,7 +146,9 @@ if has("gui_running")
 
     set guicursor=a:block-Cursor-blinkwait500-blinkoff500-blinkon500
 
-    set fullscreen
+    if has('gui_macvim')
+        set fullscreen
+    endif
 
     set guioptions-=r " Removes right hand scroll bar
 
@@ -242,9 +257,13 @@ autocmd VimEnter * if argc() == 1 && isdirectory(argv()[0]) && !exists('s:std_in
 " Homebrew's default python3 breaks when Homebrew moves it to a new minor
 " version, and mise's Python can't load the core at all, because its
 " interpreter is statically linked and the core links libpython.
-Plug 'ycm-core/YouCompleteMe', { 'do': (has('mac')
-    \ ? '${HOMEBREW_PREFIX:-/opt/homebrew}/opt/python@3.14/bin/python3.14'
-    \ : '/usr/bin/python3') . ' ./install.py' }
+" On Windows, the build needs Visual Studio Build Tools, and the Python on
+" PATH must match the version Vim was built against.
+Plug 'ycm-core/YouCompleteMe', { 'do': has('win32')
+    \ ? 'python install.py'
+    \ : (has('mac')
+    \   ? '${HOMEBREW_PREFIX:-/opt/homebrew}/opt/python@3.14/bin/python3.14'
+    \   : '/usr/bin/python3') . ' ./install.py' }
 
 Plug 'christoomey/vim-tmux-navigator'
 
