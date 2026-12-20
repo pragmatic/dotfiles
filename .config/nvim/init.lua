@@ -35,6 +35,8 @@ dofile(vim.g.base46_cache .. "statusline")
 require("inatick").reapply_nvchad()
 -- The statusline in vim-airline's colours.
 require("inatick.statusline").setup()
+-- The tabline in vim-airline's colours.
+require("inatick.tabline").setup()
 
 require "options"
 require "autocmds"

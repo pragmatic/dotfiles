@@ -18,6 +18,7 @@ local I3 = { "#87d7ff", "#005f87" }
 local V1 = { "#080808", "#ffaf00" }
 local RE = { "#ffffff", "#d70000" }
 local IA = { "#9e9e9e", "#121212" }
+M.colors = { N1 = N1, N2 = N2, N3 = N3, I1 = I1, I2 = I2, I3 = I3, V1 = V1, RE = RE, IA = IA }
 
 -- powerlineish changes all sections in insert mode, but only a and z in visual
 -- and replace mode. Other windows are drawn in one colour.
