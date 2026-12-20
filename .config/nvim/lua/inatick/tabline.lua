@@ -74,7 +74,59 @@ function M.render()
     parts[#parts + 1] = recolour(label, vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].modified)
     start, nr = next_start, next_nr
   end
-  return table.concat(parts)
+  return M.add_separators(table.concat(parts))
+end
+
+-- Airline's powerline separators: a full arrow where the background changes,
+-- and a thin one between two buffers, or two buttons, on the same background.
+-- They point right left of the fill and left after it.
+local sep = { right = "\u{e0b0}", right_thin = "\u{e0b1}", left = "\u{e0b2}", left_thin = "\u{e0b3}" }
+
+local function colours(name)
+  local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+  return hl.fg, hl.bg
+end
+
+-- A group drawing a separator in one colour on the background of another.
+local function sep_group(fg, bg)
+  local function hex(colour)
+    return colour and string.format("%06x", colour) or "none"
+  end
+  local name = "TbAirlineSep_" .. hex(fg) .. "_" .. hex(bg)
+  vim.api.nvim_set_hl(0, name, { fg = fg, bg = bg })
+  return "%#" .. name .. "#"
+end
+
+-- Put a separator before each group in the tabline that follows another.
+function M.add_separators(line)
+  local out = {}
+  local pos = 1
+  local prev -- the group before, with its colours
+  local right = false -- past the fill
+  for start, name, finish in line:gmatch "()%%#([%w_]+)#()" do
+    local fg, bg = colours(name)
+    -- A separator goes before a click on what follows it, not inside it.
+    local before = line:sub(pos, start - 1)
+    local click = before:match "%%%d*@[%w_]+@$" or ""
+    out[#out + 1] = before:sub(1, #before - #click)
+    -- A buffer's label starts with a click to go to it.
+    local new_label = line:sub(finish):match "^%%%d+@TbGoToBuf@" ~= nil
+    if prev and name ~= "TbFill" then
+      if prev.bg ~= bg then
+        out[#out + 1] = right and sep_group(bg, prev.bg) .. sep.left or sep_group(prev.bg, bg) .. sep.right
+      elseif new_label or (right and prev.name ~= name) then
+        out[#out + 1] = "%#" .. prev.name .. "#" .. (right and sep.left_thin or sep.right_thin)
+      end
+    elseif prev and prev.bg ~= bg then
+      out[#out + 1] = sep_group(prev.bg, bg) .. sep.right
+    end
+    out[#out + 1] = click .. "%#" .. name .. "#"
+    prev = { name = name, bg = bg }
+    right = right or name == "TbFill"
+    pos = finish
+  end
+  out[#out + 1] = line:sub(pos)
+  return table.concat(out)
 end
 
 -- NvChad sets 'tabline' and loads its colours once there are two buffers or
