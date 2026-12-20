@@ -31,6 +31,8 @@ require("lazy").setup({
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
+-- Neovim draws the first screen before VimEnter, so put inatick back now.
+require("inatick").reapply_nvchad()
 
 require "options"
 require "autocmds"

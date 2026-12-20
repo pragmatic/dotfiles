@@ -60,7 +60,8 @@ end
 --
 -- base46 keeps colouring what only NvChad has, such as telescope and nvim-tree,
 -- and the statusline and tabline, which NvChad draws in place of Vim's.
--- Call this before base46 loads anything.
+-- Call this before base46 loads anything, and M.reapply_nvchad() right after
+-- init.lua loads base46's defaults, so the first screen is drawn in inatick.
 function M.setup_nvchad()
   local nvchad_ui = {
     StatusLine = true,
@@ -87,6 +88,7 @@ function M.setup_nvchad()
     end
     M.apply(nvchad_ui)
   end
+  M.reapply_nvchad = reapply
 
   local group = vim.api.nvim_create_augroup("inatick_nvchad", { clear = true })
   vim.api.nvim_create_autocmd("VimEnter", { group = group, callback = reapply })
