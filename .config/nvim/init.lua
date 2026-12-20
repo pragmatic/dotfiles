@@ -33,6 +33,8 @@ dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
 -- Neovim draws the first screen before VimEnter, so put inatick back now.
 require("inatick").reapply_nvchad()
+-- The statusline in vim-airline's colours.
+require("inatick.statusline").setup()
 
 require "options"
 require "autocmds"

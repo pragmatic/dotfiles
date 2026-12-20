@@ -14,6 +14,11 @@ M.base46 = {
 	-- },
 }
 
+-- Arrow separators in the statusline, as vim-airline draws them.
+M.ui = {
+	statusline = { separator_style = "arrow" },
+}
+
 -- M.nvdash = { load_on_startup = true }
 -- M.ui = {
 --       tabufline = {
