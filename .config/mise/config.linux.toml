@@ -33,3 +33,7 @@
 "apt:tcptraceroute" = "latest"
 "apt:traceroute" = "latest"
 "apt:whois" = "latest"
+
+"apt:chromium-browser" = "latest"
+"apt:libgl1-mesa-dri" = "latest"
+"apt:mesa-utils" = "latest"
