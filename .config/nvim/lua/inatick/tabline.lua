@@ -129,8 +129,22 @@ function M.add_separators(line)
   return table.concat(out)
 end
 
--- NvChad sets 'tabline' and loads its colours once there are two buffers or
--- two tabs. Its autocmd runs before this one, so take over just after it.
+-- Whether the tabline is shown. It starts hidden; M.toggle() shows it.
+M.shown = false
+
+local function show()
+  vim.o.showtabline = M.shown and 2 or 0
+end
+
+-- Show the tabline, or hide it again.
+function M.toggle()
+  M.shown = not M.shown
+  show()
+end
+
+-- NvChad sets 'tabline' and 'showtabline' and loads its colours, at startup
+-- or, when lazy loaded, once there are two buffers or two tabs. Its autocmd
+-- runs before this one, so take over just after it.
 function M.setup()
   local nvchad = "%!v:lua.require('nvchad.tabufline.modules')()"
   local group = vim.api.nvim_create_augroup("inatick_tabline", { clear = true })
@@ -141,6 +155,7 @@ function M.setup()
     end
     M.highlight()
     vim.o.tabline = "%!v:lua.require('inatick.tabline').render()"
+    show()
     return true
   end
 

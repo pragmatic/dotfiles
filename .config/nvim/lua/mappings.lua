@@ -43,3 +43,8 @@ map("n", "<F3>", function()
   vim.o.number = show
   vim.o.signcolumn = show and "number" or "no"
 end, { desc = "Toggle gutter" })
+
+-- Show or hide the tabline, which starts hidden.
+map("n", "<F4>", function()
+  require("inatick.tabline").toggle()
+end, { desc = "Toggle tabline" })

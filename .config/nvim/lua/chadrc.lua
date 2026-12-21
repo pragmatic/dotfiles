@@ -15,7 +15,8 @@ M.base46 = {
 }
 
 -- Arrow separators in the statusline, as vim-airline draws them, and the
--- tabline always shown, as airline's is, rather than from the second buffer.
+-- tabline set up at startup rather than from the second buffer, so that
+-- <F4> can show or hide it from the start (see inatick/tabline.lua).
 M.ui = {
 	statusline = { separator_style = "arrow" },
 	tabufline = { lazyload = false },
