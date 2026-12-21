@@ -59,7 +59,8 @@ end
 -- and after every plugin load put them back and set inatick's groups again.
 --
 -- base46 keeps colouring what only NvChad has, such as telescope and nvim-tree,
--- and the statusline and tabline, which NvChad draws in place of Vim's.
+-- and the statusline and tabline, which NvChad draws in place of Vim's. It
+-- colours them from themes/inatick.lua's palette, which uses inatick's colours.
 -- Call this before base46 loads anything, and M.reapply_nvchad() right after
 -- init.lua loads base46's defaults, so the first screen is drawn in inatick.
 function M.setup_nvchad()
@@ -71,6 +72,16 @@ function M.setup_nvchad()
     TabLine = true,
     TabLineFill = true,
     TabLineSel = true,
+  }
+
+  -- base46 colours the windows of most of NvChad's dialogs with NormalFloat,
+  -- which extras links to Pmenu. Completion and telescope's selected row get
+  -- colours of their own, so link them to the groups Vim draws them with.
+  local dialogs = {
+    CmpPmenu = { link = "Pmenu" },
+    CmpItemAbbr = { link = "Pmenu" },
+    CmpDoc = { link = "Pmenu" },
+    TelescopeSelection = { link = "PmenuSel" },
   }
 
   local defaults = {}
@@ -87,6 +98,9 @@ function M.setup_nvchad()
       end
     end
     M.apply(nvchad_ui)
+    for name, spec in pairs(dialogs) do
+      vim.api.nvim_set_hl(0, name, spec)
+    end
   end
   M.reapply_nvchad = reapply
 

@@ -1,39 +1,41 @@
--- credits to original theme https://github.com/FrenzyExists/aquarium-vim
--- This is just a modified version of it
+-- base46's palette for inatick. base46 colours NvChad's own windows (telescope,
+-- nvim-tree, cmp, Mason, Lazy, the cheatsheet) from base_30, so each colour is
+-- taken from the inatick group named beside it (see inatick/groups.lua).
+-- base_16 is iTerm2's ANSI palette.
 
 local M = {}
 
 M.base_30 = {
-  white = "#ced4df",
-  darker_black = "#1c1c26",
-  black = "#000000", --  nvim bg
-  black2 = "#25252f",
-  one_bg = "#2a2a34",
-  one_bg2 = "#34343e",
-  one_bg3 = "#3e3e48",
-  grey = "#484852",
-  grey_fg = "#4e4e58",
-  grey_fg2 = "#54545e",
-  light_grey = "#5a5a64",
-  red = "#ebb9b9",
-  baby_pink = "#EAC1C1",
-  pink = "#E9D1D1",
-  line = "#2d2d37", -- for lines like vertsplit
-  green = "#b1dba4",
-  vibrant_green = "#BEE0A8",
-  blue = "#CDDBF9",
-  nord_blue = "#BCCAEB",
-  yellow = "#E6DFB8",
-  sun = "#EEE8BA",
-  purple = "#f6bbe7",
-  dark_purple = "#E8B6E9",
-  teal = "#AEDCB7",
-  orange = "#E8CCA7",
-  cyan = "#b8dceb",
-  statusline_bg = "#262630",
-  lightbg = "#2e2e38",
-  pmenu_bg = "#ebb9b9",
-  folder_bg = "#b8dceb",
+  white = "#C7C7C7", -- colour 7, Vim's default text in iTerm2
+  darker_black = "#121212", -- LineNr, SignColumn, airline section c
+  black = "#000000", -- nvim bg
+  black2 = "#262626", -- VertSplit
+  one_bg = "#303030", -- Pmenu
+  one_bg2 = "#3A3A3A", -- PmenuSbar
+  one_bg3 = "#444444", -- LineNr text
+  grey = "#4E4E4E",
+  grey_fg = "#585858", -- Comment
+  grey_fg2 = "#626262",
+  light_grey = "#6C6C6C", -- CursorColumn, TabLine
+  red = "#D75F5F", -- Constant
+  baby_pink = "#F0776D", -- Removed
+  pink = "#D75FAF", -- Special
+  line = "#262626", -- for lines like vertsplit
+  green = "#5FD75F", -- Type
+  vibrant_green = "#8DF77A", -- Added
+  blue = "#5F87D7", -- Directory
+  nord_blue = "#5FAFD7", -- Visual
+  yellow = "#D7D75F", -- Statement
+  sun = "#FEFC7F", -- Search
+  purple = "#F07FF8", -- Title
+  dark_purple = "#BA3EC1", -- PreProc
+  teal = "#87FFAF", -- MoreMsg
+  orange = "#D75F00", -- Todo
+  cyan = "#5FD7D7", -- Identifier
+  statusline_bg = "#121212", -- airline section c
+  lightbg = "#303030", -- airline section b
+  pmenu_bg = "#00AFD7", -- PmenuSel
+  folder_bg = "#5F87D7", -- Directory
 }
 
 M.base_16 = {
@@ -58,39 +60,5 @@ M.base_16 = {
 M.type = "dark"
 
 M = require("base46").override_theme(M, "inatick")
-
-M.inatick = {
-   hl_override = {
-      Pmenu = { bg = "white" },
-      -- Pmenu = { bg = "#ffffff" }, this works too
-
-      -- if you want to lighten or darken color
-      -- this will use the black color from nvchad theme & lighten it by 2x
-      -- use a negative number to darken it
-      Normal = {
-        bg = {"black", 2}
-      },
-
-      Keyword = {
-        fg = "green",
-        bg = {"green", 2}
-      },
-
-      Structure = {
-        fg = "green",
-        bg = {"green", 2}
-      },
-
-      Define = {
-        fg = "green",
-        bg = {"green", 2}
-      },
-
-      MyHighlightGroup = { -- custom highlights are also allowed
-         fg = "red",
-         bg = "darker_black"
-      }
-   },
-}
 
 return M
