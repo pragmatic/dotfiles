@@ -80,6 +80,7 @@ granted = "latest"
 opentofu = "1.13.10"
 sops = "latest"
 terraform-docs = "latest"
+terraform-ls = "latest"  # Terraform language server, for Neovim
 tflint = "latest"
 
 # Containers & Kubernetes
