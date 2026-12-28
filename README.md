@@ -86,9 +86,8 @@ such as scripts and `bash -lc`, use mise's shims instead.
 `.config/mise/config.toml` is shared by every machine. mise adds files for the
 platform it runs on:
 
-- `config.macos.toml`: Homebrew packages and casks, GNU coreutils/sed/make
-  ahead of the BSD versions on PATH, and Docker's commands without its bundled
-  `kubectl`.
+- `config.macos.toml`: Homebrew packages and casks, and GNU coreutils/sed/make
+  ahead of the BSD versions on PATH.
 - `config.macos-arm64.toml`, `config.macos-x64.toml`: the Homebrew prefix.
 - `config.linux.toml`: apt packages.
 
